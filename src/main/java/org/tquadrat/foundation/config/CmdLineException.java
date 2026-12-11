@@ -45,13 +45,13 @@ import org.tquadrat.foundation.util.stringconverter.FileStringConverter;
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @thanks Kohsuke Kawaguchi - kk@kohsuke.org
- *  @version $Id: CmdLineException.java 1078 2023-10-19 14:39:47Z tquadrat $
+ *  @version $Id: CmdLineException.java 1303 2026-11-24 01:38:28Z tquadrat $
  *  @since 0.0.1
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "ClassWithTooManyConstructors" )
-@ClassVersion( sourceVersion = "$Id: CmdLineException.java 1078 2023-10-19 14:39:47Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: CmdLineException.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @API( status = STABLE, since = "0.0.1" )
 public final class CmdLineException extends IllegalArgumentException
 {

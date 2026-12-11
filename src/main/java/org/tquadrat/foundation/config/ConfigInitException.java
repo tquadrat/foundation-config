@@ -31,12 +31,12 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  initialisation of a configuration bean.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: ConfigInitException.java 884 2021-03-22 18:02:51Z tquadrat $
+ *  @version $Id: ConfigInitException.java 1303 2026-11-24 01:38:28Z tquadrat $
  *  @since 0.0.1
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: ConfigInitException.java 884 2021-03-22 18:02:51Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ConfigInitException.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @API( status = STABLE, since = "0.0.1" )
 public class ConfigInitException extends IllegalArgumentException
 {
