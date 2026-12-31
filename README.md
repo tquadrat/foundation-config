@@ -30,4 +30,4 @@ Refer also to [`foundation-config-ap`](https://tquadrat.github.io/foundation-con
 
 ---
 
-Last updated: 2026-12-30T20:36:51.261207151+01:00[Europe/Berlin]
+Last updated: 2026-12-31T17:25:49.217835611+01:00[Europe/Berlin]

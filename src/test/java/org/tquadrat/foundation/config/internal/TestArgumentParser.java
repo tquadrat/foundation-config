@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2024 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -18,7 +18,26 @@
 
 package org.tquadrat.foundation.config.internal;
 
+import static java.lang.String.format;
+import static java.lang.System.getProperty;
+import static java.lang.System.out;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
+import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+import static org.tquadrat.foundation.util.Template.replaceVariable;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.TreeMap;
+
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.config.CmdLineException;
@@ -32,32 +51,23 @@ import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
-import java.util.*;
-
-import static java.lang.String.format;
-import static java.lang.System.getProperty;
-import static java.lang.System.out;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
-import static org.tquadrat.foundation.util.Template.replaceVariable;
-
 /**
- *  Tests for
- *  {@link ArgumentParser}
+ *  <p>{@summary Tests for
+ *  {@link ArgumentParser}}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestArgumentParser.java 1120 2024-03-16 09:48:00Z tquadrat $
- *  @since 10
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestArgumentParser.java 1368 2026-12-31 16:40:29Z tquadrat $
  */
-@SuppressWarnings( "MisorderedAssertEqualsArguments" )
-@ClassVersion( sourceVersion = "$Id: TestArgumentParser.java 1120 2024-03-16 09:48:00Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestArgumentParser.java 1368 2026-12-31 16:40:29Z tquadrat $" )
+@DisplayName( "org.tquadrat.foundation.config.internal.TestArgumentParser" )
 public class TestArgumentParser extends TestBaseClass
 {
         /*------------*\
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The container for the values. The name of the property is the key.
+     *  <p>{@summary The container for the values. The name of the property is
+     *  the key.}</p>
      */
     private final Map<String,Object> m_Values = new TreeMap<>();
 
@@ -65,7 +75,7 @@ public class TestArgumentParser extends TestBaseClass
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Cleanup after each test.
+     *  <p>{@summary Cleanup after each test.}</p>
      */
     @AfterEach
     final void afterEach()
@@ -157,7 +167,7 @@ public class TestArgumentParser extends TestBaseClass
         String [] args;
         String actual, expected;
 
-        final var candidate = new ArgumentParser( List.of( new CLIOptionDefinition( "property", List.of( "--option" ), null, null, "property", false, new StringValueHandler( ( p, v) -> {/* Does nothing*/} ), false, null ) ) );
+        final var candidate = new ArgumentParser( List.of( new CLIOptionDefinition( "property", List.of( "--option" ), null, null, "property", false, new StringValueHandler( ( _,_) -> {/* Does nothing*/} ), false, null ) ) );
         assertNotNull( candidate );
 
         /*
@@ -205,7 +215,7 @@ public class TestArgumentParser extends TestBaseClass
          * Existing file with variable resolution.
          */
         args = new String [] {"@src/test/data/ArgFile2"};
-        expected = replaceVariable( "--option value --option --user ${user.name} value argument", k -> Optional.ofNullable( getProperty( k ) ) );
+        expected = replaceVariable( "--option value --option --user ${user.name} value argument", s -> Optional.ofNullable( getProperty( s ) ) );
         actual = candidate.resolveCommandLine( args );
         assertEquals( expected, actual );
     }   //  testCommandLineResolution()
@@ -242,7 +252,7 @@ public class TestArgumentParser extends TestBaseClass
 
             property = EMPTY_STRING;
             metaVar = "metaVar";
-            handler = new StringValueHandler( (n,s) -> {/* Does nothing */} );
+            handler = new StringValueHandler( (_,_) -> {/* Does nothing */} );
             try
             {
                 candidate = new CLIArgumentDefinition( property, index, usage, usageKey, metaVar, required, handler, multiValued, format );
@@ -262,7 +272,7 @@ public class TestArgumentParser extends TestBaseClass
 
             property = "property";
             metaVar = EMPTY_STRING;
-            handler = new StringValueHandler( (n,s) -> {/* Does nothing */} );
+            handler = new StringValueHandler( (_,_) -> {/* Does nothing */} );
             try
             {
                 candidate = new CLIArgumentDefinition( property, index, usage, usageKey, metaVar, required, handler, multiValued, format );
@@ -286,7 +296,7 @@ public class TestArgumentParser extends TestBaseClass
 
             property = null;
             metaVar = "metaVar";
-            handler = new StringValueHandler( (n,s) -> {/* Does nothing */} );
+            handler = new StringValueHandler( (_,_) -> {/* Does nothing */} );
             try
             {
                 candidate = new CLIArgumentDefinition( property, index, usage, usageKey, metaVar, required, handler, multiValued, format );
@@ -306,7 +316,7 @@ public class TestArgumentParser extends TestBaseClass
 
             property = "property";
             metaVar = null;
-            handler = new StringValueHandler( (n,s) -> {/* Does nothing */} );
+            handler = new StringValueHandler( (_,_) -> {/* Does nothing */} );
             try
             {
                 candidate = new CLIArgumentDefinition( property, index, usage, usageKey, metaVar, required, handler, multiValued, format );
@@ -347,7 +357,7 @@ public class TestArgumentParser extends TestBaseClass
 
         property = "property";
         metaVar = "metaVar";
-        handler = new StringValueHandler( (n,s) -> {/* Does nothing */} );
+        handler = new StringValueHandler( (_,_) -> {/* Does nothing */} );
         candidate = new CLIArgumentDefinition( property, index, usage, usageKey, metaVar, required, handler, multiValued, format );
         assertNotNull( candidate );
     }   //  testCreateArgumentDef()

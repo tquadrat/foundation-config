@@ -57,17 +57,17 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
 import org.w3c.dom.Document;
 
 /**
- *  Base class for tests with implementations of
- *  {@link org.tquadrat.foundation.config.cli.CmdLineValueHandler}.
+ *  <p>{@summary Base class for tests with implementations of
+ *  {@link org.tquadrat.foundation.config.cli.CmdLineValueHandler}.}</p>
  *
  *  @param  <T> The type that is handled by the implementation of
  *      {@link CmdLineValueHandler}
  *      to be tested with the implementation of this class.
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  */
 @SuppressWarnings( {"ClassWithTooManyMethods", "UseOfObsoleteDateTimeApi"} )
-@ClassVersion( sourceVersion = "$Id: ValueHandlerTestBase.java 1297 2026-11-07 17:15:43Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ValueHandlerTestBase.java 1368 2026-12-31 16:40:29Z tquadrat $" )
 public abstract class ValueHandlerTestBase<T> extends TestBaseClass
 {
         /*---------------*\
@@ -79,8 +79,9 @@ public abstract class ValueHandlerTestBase<T> extends TestBaseClass
      *  for test purposes.}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: ValueHandlerTestBase.java 1297 2026-11-07 17:15:43Z tquadrat $
+     *  @version $Id: ValueHandlerTestBase.java 1368 2026-12-31 16:40:29Z tquadrat $
      */
+    @SuppressWarnings( "ClassCanBeRecord" )
     private static class ParametersImpl implements Parameters
     {
             /*------------*\

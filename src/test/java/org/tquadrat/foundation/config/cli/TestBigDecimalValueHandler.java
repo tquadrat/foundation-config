@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2021 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -26,16 +26,16 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.util.stringconverter.BigDecimalStringConverter;
 
 /**
- *  Tests for an instance of
+ *  <p>{@summary Tests for an instance of
  *  {@link CmdLineValueHandler}
  *  that handles
  *  {@link BigDecimal}
- *  properties.
+ *  properties.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestBigDecimalValueHandler.java 895 2021-04-05 12:40:34Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestBigDecimalValueHandler.java 1368 2026-12-31 16:40:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestBigDecimalValueHandler.java 895 2021-04-05 12:40:34Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestBigDecimalValueHandler.java 1368 2026-12-31 16:40:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.config.cli.TestBigDecimalValueHandler" )
 public class TestBigDecimalValueHandler extends ValueHandlerTestBase<BigDecimal>
 {
@@ -58,6 +58,7 @@ public class TestBigDecimalValueHandler extends ValueHandlerTestBase<BigDecimal>
     /**
      *  {@inheritDoc}
      */
+    @SuppressWarnings( "TestMethodWithoutAssertion" )
     @Override
     @Test
     public final void testParseCmdLine()
@@ -67,14 +68,17 @@ public class TestBigDecimalValueHandler extends ValueHandlerTestBase<BigDecimal>
         final var candidate = createCandidate();
 
         var expected = BigDecimal.ONE;
+        //noinspection CallToNumericToString
         candidate.parseCmdLine( createParameters( expected.toString() ) );
         checkValue( expected );
 
         expected = BigDecimal.ZERO;
+        //noinspection CallToNumericToString
         candidate.parseCmdLine( createParameters( expected.toString() ) );
         checkValue( expected );
 
         expected = BigDecimal.TEN;
+        //noinspection CallToNumericToString
         candidate.parseCmdLine( createParameters( expected.toString() ) );
         checkValue( expected );
 
@@ -89,6 +93,7 @@ public class TestBigDecimalValueHandler extends ValueHandlerTestBase<BigDecimal>
             48820466521384146951941511609433057270365759591953092186117381\
             93261179310511854807446237996274956735188575272489122793818301\
             194912""" );
+        //noinspection CallToNumericToString
         candidate.parseCmdLine( createParameters( expected.toString() ) );
         checkValue( expected );
     }   //  testParseCmdLine()

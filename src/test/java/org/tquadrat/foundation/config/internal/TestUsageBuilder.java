@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2024 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -18,6 +18,22 @@
 
 package org.tquadrat.foundation.config.internal;
 
+import static java.lang.String.format;
+import static java.lang.System.out;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
+import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.ResourceBundle;
+
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.config.spi.CLIDefinition;
@@ -25,31 +41,23 @@ import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
-import java.util.*;
-
-import static java.lang.String.format;
-import static java.lang.System.out;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
-
 /**
- *  Tests for the class
- *  {@link UsageBuilder}.
+ *  <p>{@summary Tests for the class
+ *  {@link UsageBuilder}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestUsageBuilder.java 1120 2024-03-16 09:48:00Z tquadrat $
- *  @since 10
+ *  @version $Id: TestUsageBuilder.java 1368 2026-12-31 16:40:29Z tquadrat $
  */
-@SuppressWarnings( "MisorderedAssertEqualsArguments" )
-@ClassVersion( sourceVersion = "$Id: TestUsageBuilder.java 1120 2024-03-16 09:48:00Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestUsageBuilder.java 1368 2026-12-31 16:40:29Z tquadrat $" )
+@DisplayName( "org.tquadrat.foundation.config.internal.TestUsageBuilder" )
 public class TestUsageBuilder extends TestBaseClass
 {
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Tests for the method
-     *  {@link UsageBuilder#build(CharSequence,Collection)}
+     *  <p>{@summary Tests for the method
+     *  {@link UsageBuilder#build(CharSequence, Collection)}.}</p>
      */
     @Test
     final void testBuild()
@@ -84,8 +92,8 @@ public class TestUsageBuilder extends TestBaseClass
     }   //  testBuild()
 
     /**
-     *  Tests for the method
-     *  {@link UsageBuilder#build(CharSequence,Collection)}
+     *  <p>{@summary Tests for the method
+     *  {@link UsageBuilder#build(CharSequence, Collection)}.}</p>
      */
     @Test
     final void testBuild_Empty()
@@ -113,8 +121,8 @@ public class TestUsageBuilder extends TestBaseClass
     }   //  testBuild_Empty()
 
     /**
-     *  Tests for the method
-     *  {@link UsageBuilder#build(CharSequence,Collection)}
+     *  <p>{@summary Tests for the method
+     *  {@link UsageBuilder#build(CharSequence, Collection)}.}</p>
      */
     @Test
     final void testBuild_Null()
@@ -165,8 +173,8 @@ public class TestUsageBuilder extends TestBaseClass
     }   //  testBuild_Null()
 
     /**
-     *  Tests the creation of an instance for
-     *  {@link UsageBuilder}.
+     *  <p>{@summary Tests the creation of an instance for
+     *  {@link UsageBuilder}.}</p>
      */
     @SuppressWarnings( "OptionalAssignedToNull" )
     @Test
